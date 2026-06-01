@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage Pro — Demo Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --cyan: #22d3ee;
+            --cyan-dark: #06b6d4;
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.08);
+            --green: #22c55e;
+            --green-bg: rgba(34, 197, 94, 0.08);
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--off-white);
+            overflow: hidden;
+            color: var(--gray-800);
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 16px;
+            border-radius: 50px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-400);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--cyan);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan-dark), var(--cyan));
+            transition: width 0.4s ease;
+            z-index: 200;
+        }
+
+        /* Slide counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 13px;
+            color: var(--gray-400);
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        /* Stage */
+        .stage {
+            width: min(1400px, calc(100vw - 80px));
+            height: min(800px, calc(100vh - 160px));
+            border-radius: 30px;
+            margin: 40px auto;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.08);
+        }
+
+        /* Slides */
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 80px 60px 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .slide .content {
+            max-width: 1100px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 0 0 15px;
+            color: var(--gray-800);
+        }
+
+        h2 {
+            font-size: clamp(18px, 2.2vw, 24px);
+            font-weight: 600;
+            margin: 8px 0 25px;
+            line-height: 1.4;
+            color: var(--gray-600);
+        }
+
+        .huge {
+            font-size: clamp(42px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .big {
+            font-size: clamp(20px, 2.8vw, 28px);
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 15px 0;
+        }
+
+        .sub {
+            font-size: clamp(14px, 1.5vw, 17px);
+            color: var(--gray-600);
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 950px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .badge-primary {
+            background: rgba(34, 211, 238, 0.12);
+            color: #0891b2;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        .badge-danger {
+            background: var(--red-bg);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .badge-success {
+            background: var(--green-bg);
+            color: #16a34a;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .badge-dark {
+            background: rgba(30, 41, 59, 0.08);
+            color: var(--gray-800);
+            border: 1px solid var(--gray-200);
+        }
+
+        /* Chips */
+        .chip {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 4px;
+            display: inline-block;
+        }
+
+        /* Grids */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .four-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        /* Cards */
+        .compare-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .compare-card.red-card {
+            border: 2px solid rgba(239, 68, 68, 0.25);
+            background: var(--red-bg);
+        }
+
+        .compare-card.green-card {
+            border: 2px solid rgba(34, 197, 94, 0.25);
+            background: var(--green-bg);
+        }
+
+        .example-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: left;
+        }
+
+        .example-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gray-800);
+        }
+
+        .example-card p {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        /* Feature card */
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: left;
+        }
+
+        .feature-card .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        /* Stats */
+        .stat-number {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 900;
+            color: var(--cyan-dark);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 10px 0;
+            box-shadow: 0 8px 25px rgba(34, 211, 238, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(34, 211, 238, 0.45);
+        }
+
+        .cta-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--gray-600);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 10px 8px;
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan-dark);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .glow-text {
+            color: var(--cyan-dark);
+            text-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Pricing cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .pricing-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px 24px;
+            text-align: left;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--cyan);
+            box-shadow: 0 8px 30px rgba(34, 211, 238, 0.15);
+        }
+
+        .pricing-card .tier-name {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-400);
+            margin-bottom: 6px;
+        }
+
+        .pricing-card .price {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .price-sub {
+            font-size: 13px;
+            color: var(--gray-400);
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul li {
+            font-size: 13px;
+            color: var(--gray-600);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pricing-card ul li::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Steps */
+        .steps {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            justify-content: center;
+        }
+
+        .step {
+            flex: 1;
+            max-width: 200px;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            color: white;
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .step h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step p {
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            justify-content: center;
+        }
+
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .timeline-year {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gray-800);
+        }
+
+        .timeline-label {
+            font-size: 13px;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        .timeline-line {
+            flex: 1;
+            height: 2px;
+            background: var(--gray-200);
+            margin: 0 10px;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-dark));
+            border-radius: 2px;
+            margin: 10px auto;
+        }
+
+        /* Benefit row */
+        .benefit-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+            width: 100%;
+            max-width: 700px;
+            margin: 4px auto;
+            text-align: left;
+        }
+
+        .benefit-row:last-child { border-bottom: none; }
+
+        .benefit-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        /* Logo/brand */
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Number callout */
+        .number-callout {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 900;
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .number-callout.red { color: var(--red); }
+        .number-callout.green { color: var(--green); }
+        .number-callout.cyan { color: var(--cyan-dark); }
+
+        /* Lead magnet card */
+        .lm-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px 35px;
+            width: 100%;
+            max-width: 720px;
+            text-align: left;
+        }
+
+        .lm-check {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .lm-check-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), var(--cyan-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* Keyboard hint */
+        .key-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 12px;
+            color: var(--gray-400);
+            z-index: 100;
+        }
+
+        .key-hint kbd {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        /* Animations */
+        .animate-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .stage {
+                width: 100vw;
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .slide { padding: 40px 25px 80px; }
+
+            .comparison-grid,
+            .pricing-grid,
+            .four-grid,
+            .examples-grid,
+            .three-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps { flex-direction: column; align-items: center; }
+            .step { max-width: 100%; }
+
+            h1 { font-size: clamp(28px, 8vw, 48px); }
+            h2 { font-size: clamp(15px, 4vw, 20px); }
+
+            .nav-dots { bottom: 20px; }
+            .slide-counter { bottom: 20px; right: 20px; }
+            .key-hint { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="nav-dots" id="navDots"></div>
+<div class="slide-counter" id="slideCounter"></div>
+<div class="key-hint"><kbd>Space</kbd> or <kbd>→</kbd> next &nbsp; <kbd>←</kbd> back</div>
+
+<div class="stage" id="stage">
+
+    <!-- SLIDE 1: TITLE / HOOK -->
+    <div class="slide active" id="slide-0">
+        <div class="content">
+            <div class="logo-mark fade-up">
+                <div class="logo-icon">🏫</div>
+                <span>EduManage <span class="gradient-text">Pro</span></span>
+            </div>
+            <h1 class="fade-up">The School Software<br><span class="gradient-text">Built for Africa</span></h1>
+            <h2 class="fade-up">One system. No monthly fees. Runs your school —<br>fees, attendance, parents, everything.</h2>
+            <div class="divider fade-up"></div>
+            <p class="sub fade-up">Press <kbd style="background:#e2e8f0;padding:2px 8px;border-radius:4px;font-size:13px;">Space</kbd> or <kbd style="background:#e2e8f0;padding:2px 8px;border-radius:4px;font-size:13px;">→</kbd> to navigate</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: THE PROBLEM -->
+    <div class="slide" id="slide-1">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--red); font-weight: 700; font-size: clamp(16px,2vw,20px); text-transform: uppercase; letter-spacing: 1px;">The Problem</h2>
+            <h1 class="fade-up">Your school runs on<br><span style="color:var(--red);">WhatsApp & Spreadsheets</span></h1>
+            <div class="divider fade-up"></div>
+            <div class="comparison-grid">
+                <div class="compare-card red-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">❌ Running School This Way</h3>
+                    <div class="badge badge-danger">WhatsApp groups for everything</div>
+                    <div class="badge badge-danger">Manual fee tracking in sheets</div>
+                    <div class="badge badge-danger">Parents call to check attendance</div>
+                    <div class="badge badge-danger">Report cards typed manually</div>
+                    <div class="badge badge-danger">ID cards designed in Word</div>
+                    <div class="badge badge-danger">15+ hrs/week admin time</div>
+                </div>
+                <div class="compare-card green-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;margin-bottom:10px;">✅ What You Actually Want</h3>
+                    <div class="badge badge-success">Parents get WhatsApp reminders</div>
+                    <div class="badge badge-success">Fees paid via MoMo in seconds</div>
+                    <div class="badge badge-success">Parents check everything on portal</div>
+                    <div class="badge badge-success">Report cards in 1 click</div>
+                    <div class="badge badge-success">ID cards generated automatically</div>
+                    <div class="badge badge-success">Admin does 2 hrs/week max</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: PAIN STATS -->
+    <div class="slide" id="slide-2">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--red); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">The Hidden Cost of Manual School Management</h2>
+            <div class="four-grid" style="margin-top:25px;">
+                <div class="glass-card fade-up" style="text-align:center;">
+                    <div class="number-callout red">15hrs</div>
+                    <p class="sub" style="font-size:13px;">wasted on admin per week</p>
+                </div>
+                <div class="glass-card fade-up" style="text-align:center;">
+                    <div class="number-callout red">40%</div>
+                    <p class="sub" style="font-size:13px;">of school fees arrive late every term</p>
+                </div>
+                <div class="glass-card fade-up" style="text-align:center;">
+                    <div class="number-callout red">GHS 3K</div>
+                    <p class="sub" style="font-size:13px;">lost per year to uncollected fees</p>
+                </div>
+                <div class="glass-card fade-up" style="text-align:center;">
+                    <div class="number-callout red">3 apps</div>
+                    <p class="sub" style="font-size:13px;">most schools use simultaneously</p>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:25px;">That's <strong>780 hours per year</strong> spent on work a GHS 9,000 system does automatically.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: SOLUTION INTRO -->
+    <div class="slide" id="slide-3">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">The Solution</h2>
+            <h1 class="fade-up">One system that replaces<br><span class="gradient-text">all of it</span></h1>
+            <div class="divider fade-up"></div>
+            <div class="examples-grid">
+                <div class="example-card fade-up">
+                    <h3>📋 Student Management</h3>
+                    <p>Add, search, import students. Generate ID cards instantly.</p>
+                </div>
+                <div class="example-card fade-up">
+                    <h3>📅 Attendance Tracking</h3>
+                    <p>Mark daily attendance. Parents see it in real time.</p>
+                </div>
+                <div class="example-card fade-up">
+                    <h3>💰 Fee Management</h3>
+                    <p>Set structures, send reminders, accept MoMo & card payments.</p>
+                </div>
+                <div class="example-card fade-up">
+                    <h3>📊 Report Cards</h3>
+                    <p>Auto-generate. No more typing. Ready in minutes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: FEATURE HIGHLIGHT - WHATSAPP -->
+    <div class="slide" id="slide-4">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">Built-In Feature</h2>
+            <h1 class="fade-up">WhatsApp reminders.<br><span class="gradient-text">Automatic. Every time.</span></h1>
+            <div class="glass-panel fade-up" style="text-align:left; margin-top:20px; border: 2px solid rgba(34,211,238,0.2);">
+                <p style="font-size:16px; font-weight:600; color:var(--gray-700); margin-bottom:15px;">📱 What parents receive:</p>
+                <div style="background:#dcfce7; border-radius:12px; padding:18px 20px; margin-bottom:12px;">
+                    <p style="font-size:14px; color:#166534; font-weight:500;">📢 Good morning! School fees for Emmanuel are due in 3 days (GHS 850). Pay easily via MoMo: 024 XXX XXXX. — Methodist Primary School</p>
+                </div>
+                <p class="sub" style="font-size:13px;">Sent automatically. No admin lifts a finger. No manually typing WhatsApp messages.</p>
+            </div>
+            <div style="margin-top:15px;" class="fade-up">
+                <span class="badge badge-success">✓ Built into EduManage Pro</span>
+                <span class="badge badge-dark">✗ Fedena/SchoolPro: Requires plugin setup</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: FEATURE HIGHLIGHT - PAYSTACK -->
+    <div class="slide" id="slide-5">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">Built-In Feature</h2>
+            <h1 class="fade-up">Parents pay fees<br><span class="gradient-text">via MoMo in 30 seconds</span></h1>
+            <div class="comparison-grid" style="margin-top:20px;">
+                <div class="compare-card red-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">❌ The Old Way</h3>
+                    <div class="badge badge-danger">Admin collects cash/checks</div>
+                    <div class="badge badge-danger">Parents must come to school</div>
+                    <div class="badge badge-danger">Human error in recording</div>
+                    <div class="badge badge-danger">40% fees arrive late</div>
+                    <div class="badge badge-danger">No proof of payment digital record</div>
+                </div>
+                <div class="compare-card green-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">✅ EduManage Pro</h3>
+                    <div class="badge badge-success">MoMo or card payment link</div>
+                    <div class="badge badge-success">Pay from anywhere, anytime</div>
+                    <div class="badge badge-success">Auto-recorded instantly</div>
+                    <div class="badge badge-success">Receipt generated automatically</div>
+                    <div class="badge badge-success">Paystack — trusted by 200K+ businesses</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: FEATURE HIGHLIGHT - PARENT PORTAL -->
+    <div class="slide" id="slide-6">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">Built-In Feature</h2>
+            <h1 class="fade-up">Parents check everything<br><span class="gradient-text">from their phone</span></h1>
+            <div class="three-grid" style="margin-top:25px;">
+                <div class="feature-card fade-up" style="text-align:center; border:2px solid rgba(34,211,238,0.2);">
+                    <div style="font-size:32px;margin-bottom:10px;">💰</div>
+                    <h3>View Fees & Pay</h3>
+                    <p>See balance, pay instantly, download receipt — no call to school needed.</p>
+                </div>
+                <div class="feature-card fade-up" style="text-align:center; border:2px solid rgba(34,211,238,0.2);">
+                    <div style="font-size:32px;margin-bottom:10px;">📅</div>
+                    <h3>Attendance</h3>
+                    <p>Check if child was marked present. Know before you call the school.</p>
+                </div>
+                <div class="feature-card fade-up" style="text-align:center; border:2px solid rgba(34,211,238,0.2);">
+                    <div style="font-size:32px;margin-bottom:10px;">📊</div>
+                    <h3>Report Cards</h3>
+                    <p>View results and report cards as soon as teachers publish them.</p>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:20px;">Parents download the app. They see everything. <strong>Your admin stops taking "my child was marked absent" calls.</strong></p>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: FULL FEATURE LIST -->
+    <div class="slide" id="slide-7">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">Everything Included</h2>
+            <h1 class="fade-up">Complete school management.<br><span class="gradient-text">No add-ons needed.</span></h1>
+            <div class="four-grid" style="margin-top:25px;">
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">👩‍🎓</div>
+                    <h3>Student Management</h3>
+                    <p>Full CRUD, import, search, ID cards</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">👨‍🏫</div>
+                    <h3>Teacher Management</h3>
+                    <p>Profiles, class assignments, performance</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">📋</div>
+                    <h3>Attendance</h3>
+                    <p>Daily marking, reports, student history</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">💰</div>
+                    <h3>Fees & Payments</h3>
+                    <p>Structures, invoices, Paystack, receipts</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">📝</div>
+                    <h3>Exams & Results</h3>
+                    <p>Mark entry, view results, report cards</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">📅</div>
+                    <h3>Timetable</h3>
+                    <p>Auto-generate, class-based schedules</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">📱</div>
+                    <h3>WhatsApp Reminders</h3>
+                    <p>Twilio-powered, automatic before due dates</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div style="font-size:24px;margin-bottom:8px;">👨‍👩‍👧</div>
+                    <h3>Parent Portal</h3>
+                    <p>Login, view fees, attendance, results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: COMPETITIVE COMPARISON -->
+    <div class="slide" id="slide-8">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Why EduManage Pro vs Others</h2>
+            <h1 class="fade-up">The <span class="gradient-text">feature gap</span> is real</h1>
+            <div style="overflow-x:auto; width:100%; max-width:900px; margin:20px auto;" class="fade-up">
+                <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                    <thead>
+                        <tr style="background:rgba(34,211,238,0.08);">
+                            <th style="padding:12px 16px; text-align:left; border-radius:8px 8px 0 0;">Feature</th>
+                            <th style="padding:12px 16px; text-align:center;">EduManage Pro</th>
+                            <th style="padding:12px 16px; text-align:center; color:var(--gray-400);">Fedena</th>
+                            <th style="padding:12px 16px; text-align:center; color:var(--gray-400);">Google Sheets</th>
+                        </tr>
+                    </thead>
+                    <tbody style="background:white;">
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:12px 16px;">WhatsApp reminders</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅ Built-in</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">Plugin</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:12px 16px;">Paystack / MoMo payments</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅ Native</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:12px 16px;">Ghana Cedi native</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">Config</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">Manual</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:12px 16px;">Parent portal</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅ Full</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">Basic</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #f1f5f9;">
+                            <td style="padding:12px 16px;">ID card generation</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅ Built-in</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">❌</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:12px 16px;">One-time purchase</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--green); font-weight:700;">✅</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--red); font-weight:700;">Monthly</td>
+                            <td style="padding:12px 16px; text-align:center; color:var(--gray-400);">Free</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: COST COMPARISON -->
+    <div class="slide" id="slide-9">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Real Numbers</h2>
+            <h1 class="fade-up">The <span class="gradient-text">subscription trap</span> costs you more</h1>
+            <div class="timeline fade-up" style="margin-top:30px; margin-bottom:20px;">
+                <div class="timeline-item">
+                    <div class="timeline-year">GHS 0</div>
+                    <div class="timeline-label">Today</div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-year" style="color:var(--red);">GHS 54K</div>
+                    <div class="timeline-label">Year 3 (Fedena)</div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-year" style="color:var(--red);">GHS 90K</div>
+                    <div class="timeline-label">Year 5 (Fedena)</div>
+                </div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-year" style="color:var(--green);">GHS 9K</div>
+                    <div class="timeline-label">EduManage (forever)</div>
+                </div>
+            </div>
+            <div class="comparison-grid">
+                <div class="compare-card red-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">❌ Fedena / SchoolPro</h3>
+                    <div class="badge badge-danger">GHS 1,500/month</div>
+                    <div class="badge badge-danger">Never-ending payment</div>
+                    <div class="badge badge-danger">GHS 54K over 3 years</div>
+                    <div class="badge badge-danger">Cancel = lose everything</div>
+                    <div class="badge badge-danger">Price goes up over time</div>
+                </div>
+                <div class="compare-card green-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">✅ EduManage Pro</h3>
+                    <div class="badge badge-success">GHS 9,000 one-time</div>
+                    <div class="badge badge-success">You own it forever</div>
+                    <div class="badge badge-success">Same price in year 5</div>
+                    <div class="badge badge-success">No renewal anxiety</div>
+                    <div class="badge badge-success">Pays for itself in 6 months</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: SETUP SPEED -->
+    <div class="slide" id="slide-10">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Fastest Setup in the Market</h2>
+            <h1 class="fade-up">Live in <span class="gradient-text">24 hours</span></h1>
+            <div class="steps fade-up" style="margin-top:30px;">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Send Your Data</h3>
+                    <p>Excel sheet of students, classes, subjects</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>We Configure</h3>
+                    <p>School name, fees, logo, users — all set</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Train & Launch</h3>
+                    <p>30-min training, teachers start tomorrow</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>You're Live</h3>
+                    <p>Taking attendance, collecting fees digitally</p>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:25px;">Not 2 weeks of configuration. Not a 300-page manual.<br>24 hours and your school is running on EduManage Pro.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: SUPPORT -->
+    <div class="slide" id="slide-11">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Support That Actually Works</h2>
+            <h1 class="fade-up">When something breaks,<br><span class="gradient-text">you text us directly</span></h1>
+            <div class="comparison-grid" style="margin-top:25px;">
+                <div class="compare-card red-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">❌ The SaaS Support Experience</h3>
+                    <div class="badge badge-danger">Submit a ticket</div>
+                    <div class="badge badge-danger">Wait 24–72 hours</div>
+                    <div class="badge badge-danger">Ticket #4,723 in queue</div>
+                    <div class="badge badge-danger">Chatbot doesn't understand your issue</div>
+                    <div class="badge badge-danger">School is stuck until resolved</div>
+                </div>
+                <div class="compare-card green-card fade-up">
+                    <h3 style="font-size:15px;font-weight:700;">✅ EduManage Pro Support</h3>
+                    <div class="badge badge-success">WhatsApp us directly</div>
+                    <div class="badge badge-success">Response within 2 hours</div>
+                    <div class="badge badge-success">Real person who knows your school</div>
+                    <div class="badge badge-success">Most issues fixed before first period</div>
+                    <div class="badge badge-success">6 months support included</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: PRICING -->
+    <div class="slide" id="slide-12">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Simple, Honest Pricing</h2>
+            <h1 class="fade-up">Pay once. <span class="gradient-text">Own forever.</span></h1>
+            <div class="pricing-grid fade-up" style="margin-top:25px;">
+                <div class="pricing-card">
+                    <div class="tier-name">Core</div>
+                    <div class="price">GHS 4,500</div>
+                    <div class="price-sub">one-time</div>
+                    <ul>
+                        <li>Student & teacher management</li>
+                        <li>Attendance tracking</li>
+                        <li>Exams & results</li>
+                        <li>Class & subject management</li>
+                        <li>Admin dashboard</li>
+                    </ul>
+                    <span class="badge badge-dark" style="margin-top:auto;">Best for: Basic record-keeping</span>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="tier-name" style="color:var(--cyan-dark);">⭐ Complete</div>
+                    <div class="price" style="color:var(--cyan-dark);">GHS 9,000</div>
+                    <div class="price-sub">one-time · RECOMMENDED</div>
+                    <ul>
+                        <li>Everything in Core</li>
+                        <li>Fee management + Paystack</li>
+                        <li>WhatsApp fee reminders</li>
+                        <li>Parent portal (full)</li>
+                        <li>Auto report cards</li>
+                        <li>ID card generation</li>
+                        <li>6 months support</li>
+                    </ul>
+                    <button class="cta-button" style="width:100%;font-size:15px;padding:12px;margin-top:10px;">Most Popular</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="tier-name">Premium</div>
+                    <div class="price">GHS 18,000</div>
+                    <div class="price-sub">one-time</div>
+                    <ul>
+                        <li>Everything in Complete</li>
+                        <li>Accountant module</li>
+                        <li>Bursar dashboard</li>
+                        <li>Multi-branch support</li>
+                        <li>12 months priority support</li>
+                        <li>Quarterly feature updates</li>
+                    </ul>
+                    <span class="badge badge-dark" style="margin-top:auto;">Best for: Large schools 500+</span>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:15px; font-size:13px;">Payment terms: 50% deposit → setup starts. 50% on delivery. Monthly installments available (+10% admin fee).</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: ROI -->
+    <div class="slide" id="slide-13">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">The Real ROI</h2>
+            <h1 class="fade-up">Pays for itself in <span class="gradient-text">under 6 months</span></h1>
+            <div class="three-grid fade-up" style="margin-top:30px;">
+                <div class="glass-card" style="text-align:center; border:2px solid rgba(34,211,238,0.2);">
+                    <div class="number-callout cyan">15hrs</div>
+                    <h3 style="font-size:15px;margin:8px 0;">Saved per Week</h3>
+                    <p class="sub" style="font-size:13px;">Admin time freed up for real work</p>
+                </div>
+                <div class="glass-card" style="text-align:center; border:2px solid rgba(34,197,94,0.2);">
+                    <div class="number-callout" style="color:var(--green);">90%</div>
+                    <h3 style="font-size:15px;margin:8px 0;">Fees On Time</h3>
+                    <p class="sub" style="font-size:13px;">vs 60% with manual reminders</p>
+                </div>
+                <div class="glass-card" style="text-align:center; border:2px solid rgba(34,197,94,0.2);">
+                    <div class="number-callout" style="color:var(--green);">GHS 45K</div>
+                    <h3 style="font-size:15px;margin:8px 0;">Saved in 5 Years</h3>
+                    <p class="sub" style="font-size:13px;">vs Fedena/SchoolPro subscription</p>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:25px;">After 6 months: EduManage Pro is generating ROI. <strong>Fedena/SchoolPro keeps charging you every month.</strong></p>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: SOCIAL PROOF / TESTIMONIAL -->
+    <div class="slide" id="slide-14">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">What Schools Say</h2>
+            <h1 class="fade-up">Trusted by schools<br><span class="gradient-text">across Ghana</span></h1>
+            <div class="examples-grid" style="margin-top:25px;">
+                <div class="glass-card fade-up" style="text-align:left; border-left: 4px solid var(--cyan);">
+                    <p style="font-size:16px; font-style:italic; color:var(--gray-700); line-height:1.6; margin-bottom:15px;">"Fee collection used to be our biggest headache. After EduManage Pro, we collected 95% of fees within the first week of term. The WhatsApp reminders alone saved us 3 hours every day."</p>
+                    <div style="font-weight:700; font-size:14px;">— Headteacher, Accra</div>
+                    <div style="font-size:13px; color:var(--gray-400);">420 students</div>
+                </div>
+                <div class="glass-card fade-up" style="text-align:left; border-left: 4px solid var(--cyan);">
+                    <p style="font-size:16px; font-style:italic; color:var(--gray-700); line-height:1.6; margin-bottom:15px;">"We were paying Fedena GHS 1,500/month. After 12 months we'd spent more than EduManage Pro costs forever. And EduManage actually has WhatsApp built in."</p>
+                    <div style="font-weight:700; font-size:14px;">— Administrator, Kumasi</div>
+                    <div style="font-size:13px; color:var(--gray-400);">280 students</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: OBJECTION — "TOO EXPENSIVE" -->
+    <div class="slide" id="slide-15">
+        <div class="content">
+            <h2 style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);" class="fade-up">Handling the Objection</h2>
+            <h1 class="fade-up">"GHS 9,000 is a lot..."</h1>
+            <div class="glass-panel fade-up" style="text-align:left; margin-top:20px; border:2px solid rgba(34,211,238,0.2);">
+                <p style="font-size:15px; font-weight:600; color:var(--gray-700); margin-bottom:12px;">Here's how to think about it:</p>
+                <div class="benefit-row fade-up">
+                    <div class="benefit-icon" style="background:rgba(239,68,68,0.1);color:var(--red);">❌</div>
+                    <div class="benefit-text">Fedena: GHS 1,500/month = GHS 18,000/year — <strong>forever</strong></div>
+                </div>
+                <div class="benefit-row fade-up">
+                    <div class="benefit-icon" style="background:rgba(34,197,94,0.1);color:var(--green);">✅</div>
+                    <div class="benefit-text">EduManage: GHS 9,000 <strong>once</strong> — yours forever</div>
+                </div>
+                <div class="benefit-row fade-up">
+                    <div class="benefit-icon" style="background:rgba(34,211,238,0.1);color:var(--cyan-dark);">📱</div>
+                    <div class="benefit-text">Plus: WhatsApp reminders, Paystack, parent portal — all included</div>
+                </div>
+                <div class="benefit-row fade-up">
+                    <div class="benefit-icon" style="background:rgba(34,211,238,0.1);color:var(--cyan-dark);">⏱️</div>
+                    <div class="benefit-text">Pays for itself in under 6 months vs subscription tools</div>
+                </div>
+            </div>
+            <p class="sub fade-up" style="margin-top:20px;">"The real question isn't whether you can afford GHS 9,000. It's whether you can afford <strong style="color:var(--red);">GHS 18,000 every year</strong> for the next 5 years."</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: THE CLOSE -->
+    <div class="slide" id="slide-16">
+        <div class="content">
+            <h1 class="fade-up">Schools like yours<br>are making the switch</h1>
+            <h2 class="fade-up">What's stopping you?</h2>
+            <div class="divider fade-up"></div>
+            <div class="steps fade-up" style="margin-top:25px;">
+                <div class="step">
+                    <div class="step-number" style="background:var(--green);">✓</div>
+                    <h3>Quick Call</h3>
+                    <p>15 min — see a live demo</p>
+                </div>
+                <div class="step">
+                    <div class="step-number" style="background:var(--cyan-dark);">2</div>
+                    <h3>Send Data</h3>
+                    <p>Student list in Excel</p>
+                </div>
+                <div class="step">
+                    <div class="step-number" style="background:var(--cyan-dark);">3</div>
+                    <h3>Live Tomorrow</h3>
+                    <p>Taking attendance digitally</p>
+                </div>
+            </div>
+            <div style="margin-top:30px;" class="fade-up">
+                <button class="cta-button">Book a Free Demo →</button>
+            </div>
+            <p class="sub fade-up" style="margin-top:15px; font-size:13px;">No commitment. No contracts. Just see if it's right for your school.</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: LEAD MAGNET CTA -->
+    <div class="slide" id="slide-17">
+        <div class="content">
+            <h2 class="fade-up" style="color: var(--cyan-dark); font-weight: 700; font-size: clamp(14px,1.8vw,18px);">Free Resource</h2>
+            <h1 class="fade-up">Get the <span class="gradient-text">School Software Decision Guide</span></h1>
+            <h2 class="fade-up" style="font-size:clamp(15px,2vw,20px);">The exact checklist heads use before buying school management software</h2>
+            <div class="lm-card fade-up" style="margin-top:25px;">
+                <p style="font-size:16px; font-weight:700; color:var(--gray-800); margin-bottom:16px;">What you'll get:</p>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    12 questions to ask any school software vendor
+                </div>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    Hidden costs most vendors don't tell you
+                </div>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    One-time vs subscription calculator
+                </div>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    Feature checklist for Ghanaian schools
+                </div>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    Migration checklist — what to prepare before switching
+                </div>
+                <div class="lm-check">
+                    <div class="lm-check-icon">✓</div>
+                    Our direct WhatsApp — get a real answer in minutes
+                </div>
+            </div>
+            <div style="margin-top:25px;" class="fade-up">
+                <input type="email" placeholder="Enter your WhatsApp number or email" style="padding:14px 20px; border-radius:50px; border:2px solid var(--gray-200); font-size:15px; width:min(400px,90%); outline:none; text-align:center;">
+            </div>
+            <button class="cta-button fade-up" style="margin-top:12px;">Send Me The Guide →</button>
+            <p class="sub fade-up" style="margin-top:12px; font-size:13px;">Free. Instant delivery. No spam, ever.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let currentAnimationStep = 0;
+    let slideAnimations = {};
+
+    // Build nav dots
+    const navDots = document.getElementById('navDots');
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        navDots.appendChild(dot);
+    });
+
+    // Animation steps per slide
+    function buildAnimations() {
+        slides.forEach((slide, idx) => {
+            const fadeEls = slide.querySelectorAll('.fade-up');
+            slideAnimations[idx] = [];
+            fadeEls.forEach((el, i) => {
+                slideAnimations[idx].push(() => {
+                    el.style.transitionDelay = `${i * 0.12}s`;
+                    el.classList.add('animate-in');
+                });
+            });
+        });
+    }
+    buildAnimations();
+
+    function updateUI() {
+        // Update dots
+        document.querySelectorAll('.nav-dot').forEach((d, i) => {
+            d.classList.toggle('active', i === currentSlide);
+        });
+        // Update counter
+        document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        // Update progress bar
+        document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+    }
+
+    function animateSlide(idx) {
+        const steps = slideAnimations[idx] || [];
+        currentAnimationStep = 0;
+        if (steps.length === 0) {
+            slides[idx].querySelectorAll('.fade-up').forEach(el => el.classList.add('animate-in'));
+        }
+        // Run all animations for the slide
+        steps.forEach(step => step());
+    }
+
+    function resetSlide(idx) {
+        slides[idx].querySelectorAll('.fade-up').forEach(el => {
+            el.classList.remove('animate-in');
+            el.style.transitionDelay = '0s';
+        });
+        currentAnimationStep = 0;
+    }
+
+    function goToSlide(idx) {
+        if (idx < 0 || idx >= totalSlides || idx === currentSlide) return;
+        const direction = idx > currentSlide ? 'forward' : 'backward';
+        slides[currentSlide].classList.remove('active');
+        resetSlide(currentSlide);
+        currentSlide = idx;
+        slides[currentSlide].classList.add('active');
+        animateSlide(currentSlide);
+        updateUI();
+    }
+
+    function nextAction() {
+        if (currentAnimationStep < (slideAnimations[currentSlide] || []).length) {
+            slideAnimations[currentSlide][currentAnimationStep]();
+            currentAnimationStep++;
+        } else {
+            if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        }
+    }
+
+    function prevAction() {
+        if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextAction();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevAction();
+        }
+    });
+
+    // Click/touch next
+    document.getElementById('stage').addEventListener('click', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA') return;
+        nextAction();
+    });
+
+    // Init
+    updateUI();
+    animateSlide(0);
+</script>
+
+</body>
+</html>

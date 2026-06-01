@@ -1,0 +1,28 @@
+# ============================================================
+# ROOT .htaccess — C:\xampp\htdocs\public\school\.htaccess
+# ============================================================
+
+# +FollowSymLinks is REQUIRED for RewriteEngine to work in
+# .htaccess files inside XAMPP subdirectories. Without it,
+# mod_rewrite silently fails and every URL returns 404.
+Options +FollowSymLinks -Indexes -MultiViews
+
+RewriteEngine On
+
+# RewriteBase tells Apache what URL prefix this directory maps to.
+# Because the project lives at htdocs/public/school/, the prefix is:
+RewriteBase /school/
+
+# ── Block direct access to sensitive back-end directories ────
+RewriteRule ^(app|config|storage|database)(/|$) - [F,L]
+
+# ── Let real files and directories serve themselves ──────────
+# (CSS, JS, images inside public/assets/ are real files)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── Everything else goes through the front controller ────────
+# The [QSA] flag appends any query string (?page=2, etc.)
+# The [L]   flag stops processing further rules
+RewriteRule ^ public/index.php [QSA,L]

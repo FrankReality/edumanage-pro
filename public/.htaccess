@@ -1,0 +1,40 @@
+# ============================================================
+# public/.htaccess — fallback safety net only
+# Primary routing is handled by the ROOT .htaccess above.
+# ============================================================
+
+Options +FollowSymLinks -Indexes -MultiViews
+
+RewriteEngine On
+RewriteBase /school/public/
+
+# ── If a request somehow reaches this folder directly,
+#    route it through index.php (fallback) ─────────────────
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# ── Security headers ────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# ── Block sensitive file types ───────────────────────────────
+<FilesMatch "\.(env|sql|log|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ── PHP settings ─────────────────────────────────────────────
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value session.cookie_httponly 1
+</IfModule>
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value session.cookie_httponly 1
+</IfModule>

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(perl -i -pe \"s|http://localhost/public/school|http://localhost/school/public|g\" \"C:\\\\xampp\\\\htdocs\\\\School\\\\config\\\\config.php\")",
+      "Bash(perl -i -pe \"s|/public/school/public/|/school/public/|g\" \"C:\\\\xampp\\\\htdocs\\\\School\\\\public\\\\.htaccess\")",
+      "Bash(perl -i -pe \"s|RewriteBase /public/school/|RewriteBase /school/|g\" \"C:\\\\xampp\\\\htdocs\\\\School\\\\.htaccess\")",
+      "Bash(grep \"INSERT INTO \\\\`users\\\\`\" -A3)",
+      "Bash(\"C:\\\\xampp\\\\php\\\\php.exe\" -r \"echo password_hash\\('Admin@1234', PASSWORD_BCRYPT, ['cost'=>12]\\);\")",
+      "Bash(\"C:\\\\xampp\\\\mysql\\\\bin\\\\mysql.exe\" -u root -e \"USE school_db; UPDATE users SET password_hash='\\\\$2y\\\\$12\\\\$05dYZJRp9bYtB9zlk3Chse..IlZ5rv7gWQOnNHuReAdVgteUdI3kq' WHERE username='admin'; SELECT id,username,email,role,status FROM users;\")",
+      "Bash(perl -i -pe 's|\\\\$2y\\\\$12\\\\$eImiTXuWVxfM37uY4JANjQ==tse8Gs07tgCCPfmWGS9BTjTg|$2y$12$05dYZJRp9bYtB9zlk3Chse..IlZ5rv7gWQOnNHuReAdVgteUdI3kq|g' 'C:\\\\xampp\\\\htdocs\\\\School\\\\database\\\\school_db.sql')",
+      "Bash('C:\\\\xampp\\\\php\\\\php.exe' -r ' *)",
+      "Bash(mysql -u root -e \"USE school_saas; SELECT id, username, email, role, status, LEFT\\(password_hash,20\\) as hash_preview FROM users LIMIT 20;\")",
+      "Bash(c:/xampp/mysql/bin/mysql.exe -u root -e \"SHOW DATABASES;\")",
+      "Bash(c:/xampp/mysql/bin/mysql.exe -u root -e \"USE school_db; SELECT id, username, email, role, status, LEFT\\(password_hash,30\\) as hash_preview FROM users LIMIT 20;\")",
+      "Bash(c:/xampp/mysql/bin/mysql.exe -u root -e \"USE school_db; SELECT id, username, password_hash FROM users;\")",
+      "Bash(c:/xampp/php/php.exe -r 'var_dump\\(password_verify\\('\\\\''admin123'\\\\'', '\\\\''$2y$12$eImiTXuWVxfM37uY4JANjQ==tse8Gs07tgCCPfmWGS9BTjTg'\\\\''\\)\\); var_dump\\(password_verify\\('\\\\''admin123'\\\\'', '\\\\''$2y$12$5L39xFsxA7kOS61Xe9YM5uPYf4isAQ8ehSkW/B6S83Q38.xiiJ2EK'\\\\''\\)\\);')",
+      "Bash(c:/xampp/php/php.exe -r ' *)",
+      "Bash(c:/xampp/mysql/bin/mysql.exe -u root school_db -e ' *)"
+    ],
+    "additionalDirectories": [
+      "C:\\xampp\\htdocs\\School\\config",
+      "C:\\xampp\\htdocs\\School"
+    ]
+  }
+}

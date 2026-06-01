@@ -1,0 +1,323 @@
+# EduManage Pro — Sales Deck (PowerPoint Import)
+
+## Instructions
+1. Open this file in a browser
+2. Select all (`Ctrl+A`), copy (`Ctrl+C`)
+3. Paste into PowerPoint — each section becomes a slide
+4. Apply EduManage brand colors (Cyan #22d3ee, Dark #1e293b)
+5. Add screenshots from the live demo
+
+---
+
+# SLIDE 1: TITLE
+## The School Software Built for Africa
+**One system. No monthly fees. Runs your school.**
+
+---
+
+# SLIDE 2: THE PROBLEM
+## Your School Runs on WhatsApp & Spreadsheets
+
+**❌ The Old Way:**
+- WhatsApp groups for everything
+- Manual fee tracking in sheets
+- Parents call to check attendance
+- Report cards typed manually
+- ID cards designed in Word
+- 15+ hours/week admin time
+
+**✅ What You Actually Want:**
+- Parents get WhatsApp reminders
+- Fees paid via MoMo in seconds
+- Parents check everything on portal
+- Report cards in 1 click
+- ID cards generated automatically
+- Admin does 2 hrs/week max
+
+---
+
+# SLIDE 3: THE PAIN
+## The Hidden Cost of Manual Management
+
+| Metric | Current Reality |
+|--------|----------------|
+| Admin time wasted | 15 hours/week |
+| Fees arriving late | 40% every term |
+| Annual revenue lost | GHS 3,000+ |
+| Tools used simultaneously | 3+ apps |
+
+**That's 780 hours per year** spent on work EduManage Pro does automatically.
+
+---
+
+# SLIDE 4: THE SOLUTION
+## One System That Replaces All of It
+
+- 📋 Student Management
+- 📅 Attendance Tracking
+- 💰 Fee Management + Paystack
+- 📊 Auto Report Cards
+- 📱 WhatsApp Reminders
+- 👨‍👩‍👧 Parent Portal
+- 🪪 ID Card Generation
+- 📝 Exam & Results
+- 📅 Timetable
+- 🔔 Notifications
+
+---
+
+# SLIDE 5: FEATURE — WHATSAPP REMINDERS
+## Automatic WhatsApp Reminders. Every Time.
+
+**What parents receive:**
+> 📢 Good morning! School fees for Emmanuel are due in 3 days (GHS 850). Pay via MoMo: 024 XXX XXXX. — Methodist Primary School
+
+- Sent automatically before fees are due
+- No admin manually typing messages
+- Works via Twilio — reliable delivery
+- Configured once, runs forever
+
+✅ Built into EduManage Pro
+❌ Fedena/SchoolPro: Requires plugin setup
+
+---
+
+# SLIDE 6: FEATURE — MAEMOBILE MONEY PAYMENTS
+## Parents Pay Fees via MoMo in 30 Seconds
+
+**❌ The Old Way:**
+- Admin collects cash/checks
+- Parents must come to school
+- Human error in recording
+- No digital payment proof
+
+**✅ EduManage Pro:**
+- MoMo or card payment link
+- Pay from anywhere, anytime
+- Auto-recorded instantly
+- Receipt generated automatically
+- Powered by Paystack (trusted by 200K+ businesses)
+
+---
+
+# SLIDE 7: FEATURE — PARENT PORTAL
+## Parents Check Everything from Their Phone
+
+**💰 View Fees & Pay**
+See balance, pay instantly, download receipt — no call to school needed.
+
+**📅 Attendance**
+Check if child was marked present. Know before you call.
+
+**📊 Report Cards**
+View results and report cards as soon as teachers publish.
+
+Parents download the app. They see everything. **Your admin stops taking "my child was marked absent" calls.**
+
+---
+
+# SLIDE 8: FULL FEATURE LIST
+## Everything Included — No Add-ons Needed
+
+| Management | Communication |
+|-----------|---------------|
+| Student Management | WhatsApp Reminders |
+| Teacher Management | Parent Portal |
+| Attendance Tracking | Notifications |
+| Fees & Payments (Paystack) | |
+| Exams & Results | |
+| Timetable | |
+| ID Card Generation | Auto Report Cards |
+
+---
+
+# SLIDE 9: COMPETITIVE COMPARISON
+## The Feature Gap Is Real
+
+| Feature | EduManage Pro | Fedena | Google Sheets |
+|---------|--------------|--------|--------------|
+| WhatsApp reminders | ✅ Built-in | Plugin | ❌ |
+| Paystack / MoMo | ✅ Native | ❌ | ❌ |
+| Ghana Cedi native | ✅ | Config | Manual |
+| Parent portal | ✅ Full | Basic | ❌ |
+| ID card generation | ✅ Built-in | ❌ | ❌ |
+| One-time purchase | ✅ | Monthly | Free |
+
+---
+
+# SLIDE 10: COST COMPARISON
+## The Subscription Trap Costs You More
+
+| Timeline | EduManage Pro | Fedena | You Save |
+|----------|--------------|--------|---------|
+| Year 1 | GHS 9,000 | GHS 18,000 | GHS 9,000 |
+| Year 3 | GHS 9,000 | GHS 54,000 | GHS 45,000 |
+| Year 5 | GHS 9,000 | GHS 90,000 | GHS 81,000 |
+
+**Pay once. Own forever.**
+Fedena/SchoolPro: You rent forever and never own anything.
+
+---
+
+# SLIDE 11: SETUP
+## Live in 24 Hours
+
+**Step 1:** Send Your Data
+Excel sheet of students, classes, subjects
+
+**Step 2:** We Configure
+School name, fees, logo, users — all set
+
+**Step 3:** Train & Launch
+30-min training, teachers start tomorrow
+
+**Step 4:** You're Live
+Taking attendance, collecting fees digitally
+
+Not 2 weeks. Not a 300-page manual. **24 hours and you're live.**
+
+---
+
+# SLIDE 12: SUPPORT
+## When Something Breaks — You Text Us Directly
+
+**❌ The SaaS Experience:**
+- Submit a ticket
+- Wait 24–72 hours
+- Ticket #4,723 in queue
+- Chatbot doesn't understand your issue
+
+**✅ EduManage Pro Support:**
+- WhatsApp us directly
+- Response within 2 hours
+- Real person who knows your school
+- Most issues fixed before first period
+- 6 months support included
+
+---
+
+# SLIDE 13: PRICING
+## Simple, Honest Pricing
+
+**TIER 1 — CORE | GHS 4,500 one-time**
+- Student & teacher management
+- Attendance tracking
+- Exams & results
+- Class & subject management
+- Admin dashboard
+
+*Best for: Basic record-keeping*
+
+---
+
+**TIER 2 — COMPLETE ⭐ | GHS 9,000 one-time**
+- Everything in Core
+- Fee management + Paystack
+- WhatsApp fee reminders
+- Parent portal (full)
+- Auto report cards
+- ID card generation
+- 6 months support
+
+*Best for: Most schools*
+
+---
+
+**TIER 3 — PREMIUM | GHS 18,000 one-time**
+- Everything in Complete
+- Accountant module
+- Bursar dashboard
+- Multi-branch support
+- 12 months priority support
+- Quarterly feature updates
+
+*Best for: Large schools 500+*
+
+---
+
+**Payment Terms:** 50% deposit → setup starts. 50% on delivery. Monthly installments (+10% admin fee).
+
+---
+
+# SLIDE 14: ROI
+## Pays for Itself in Under 6 Months
+
+| Metric | Value |
+|--------|-------|
+| Admin time saved | 15 hrs/week |
+| Fees collected on time | 90% |
+| 5-Year savings vs Fedena | GHS 81,000 |
+
+**After 6 months:** EduManage Pro generates ROI. **Fedena keeps charging you every month.**
+
+---
+
+# SLIDE 15: SOCIAL PROOF
+## What Schools Say
+
+> "Fee collection used to be our biggest headache. After EduManage Pro, we collected 95% of fees within the first week of term. The WhatsApp reminders alone saved us 3 hours every day."
+> — Headteacher, Accra | 420 students
+
+> "We were paying Fedena GHS 1,500/month. After 12 months we'd spent more than EduManage Pro costs forever. And EduManage actually has WhatsApp built in."
+> — Administrator, Kumasi | 280 students
+
+---
+
+# SLIDE 16: OBJECTION — "TOO EXPENSIVE"
+## "GHS 9,000 is a lot..."
+
+**Here's how to think about it:**
+
+❌ Fedena: GHS 1,500/month = GHS 18,000/year — **forever**
+
+✅ EduManage: GHS 9,000 **once** — yours forever
+
+✅ Plus: WhatsApp reminders, Paystack, parent portal — all included
+
+✅ Pays for itself in under 6 months vs subscription tools
+
+---
+
+**"The real question isn't whether you can afford GHS 9,000. It's whether you can afford GHS 18,000 every year for the next 5 years."**
+
+---
+
+# SLIDE 17: THE OFFER
+## Here's How This Works
+
+**Option 1 — Free 15-Minute Demo**
+I show you everything live on your school data. No commitment.
+
+**Option 2 — Start with Tier 2 (GHS 9,000)**
+Complete system. Send us your student list, we're live within 24 hours.
+
+**Option 3 — Payment Plan**
+50% deposit to start. 50% when you're live and happy.
+
+**When do you want to start — this week or next?**
+
+---
+
+# SLIDE 18: LEAD MAGNET CTA
+## Get the School Software Decision Guide — FREE
+
+**What you'll get:**
+- ✅ 12 questions to ask any school software vendor
+- ✅ Hidden costs most vendors don't tell you
+- ✅ One-time vs subscription calculator
+- ✅ Feature checklist for Ghanaian schools
+- ✅ Migration checklist — what to prepare before switching
+- ✅ Our direct WhatsApp — real answer in minutes
+
+**Download free at:** [your-link.com]
+**Or WhatsApp us:** [your-number]
+
+---
+
+# SLIDE 19: CLOSE
+## Schools Like Yours Are Making the Switch
+
+**Book a Free Demo →** [link]
+**WhatsApp us →** [number]
+
+No commitment. No contracts. Just see if it's right for your school.

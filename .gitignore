@@ -1,0 +1,43 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies (if using Composer later)
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+storage/logs/
+
+# Uploads (keep folder structure but not files)
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# Cache
+cache/
+tmp/
+temp/
+
+# Database (SQLite)
+*.sqlite
+*.db
+
+# Composer
+composer.lock
+
+# Node modules (if using)
+node_modules/
+
+# Build artifacts
+dist/
+build/

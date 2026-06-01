@@ -1,0 +1,1 @@
+<?php /* Layout shim — footer is part of admin_layout.php */ ?>

@@ -1,0 +1,1 @@
+<?php /* Layout shim — the Controller wraps this view in admin_layout.php automatically */ ?>
